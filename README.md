@@ -222,10 +222,11 @@ autonomous-fact-checking-rag-agent/
 
 ## Quick Start & Running Locally
 
-### 1. Run the 60/60 Zero-Dependency Unit Test Suite (Seconds, No GPU Required)
+### 1. Run the 60/60 Lightweight Unit Test Suite (Seconds, No GPU / No Models)
 ```bash
 git clone https://github.com/ahmedkamel382/autonomous-fact-checking-rag-agent.git
 cd autonomous-fact-checking-rag-agent/live_extension
+# Requires only numpy & pydantic (no GPU, no Ollama, no network)
 python -B test_live_extension.py --unit-only
 ```
 Expected output: **`60/60 passed`**.

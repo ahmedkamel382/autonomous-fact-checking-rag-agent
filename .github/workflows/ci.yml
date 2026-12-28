@@ -22,10 +22,13 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install lightweight unit-test dependencies
+        run: python -m pip install --disable-pip-version-check --quiet numpy pydantic
+
       - name: Compile-check Python modules
         run: |
           python -B -m compileall -q live_extension phase2_rag_agent/export phase2_rag_agent/scripts phase2_rag_agent/evaluation_tools tests
 
-      - name: Run v2.6 Live Extension unit tests (60/60 zero-dependency suite)
+      - name: Run v2.6 Live Extension unit tests (60/60)
         working-directory: live_extension
         run: python -B test_live_extension.py --unit-only
