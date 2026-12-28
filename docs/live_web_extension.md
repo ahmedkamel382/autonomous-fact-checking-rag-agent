@@ -30,7 +30,7 @@ When `mode == "live"` is selected:
 1. **Local First (Zero Unnecessary Web Traffic):** The agent runs the standard local self-reflective loop (`supervisor → retrieve → context_manager → grade`) across **both** `kb_v1` and `live_cache_db` for up to `2` query rewrites (`3` attempts total). If local or previously cached evidence already settles the claim, `web_fallback` **never fires** (`0.0 s` web time).
 2. **Single-Shot Corrective Web Fallback:** Only when all local attempts still grade `insufficient` (and `web_fallback_used` is `False`) does the router enter `web_fallback`.
 3. **Parallel 3-Tier Web Search + Clean Extraction (`web_ingestor.py`):**
-   * **Tier 1 — DuckDuckGo (`ddgs==9.16.1`)**: Runs with `region="us-en"` to avoid geo-biased non-English results.
+   * **Tier 1 — DuckDuckGo (`ddgs==9.16.1`)**: Uses `region="us-en"` rather than `"wt-wt"` because `ddgs` converts the second half of `"wt-wt"` into a language subdomain and queries nonexistent `wt.wikipedia.org`, causing failed Wikipedia lookups (`web_ingestor.py` L101).
    * **Tier 2 — Wikipedia MediaWiki API**: Runs **in parallel** with DuckDuckGo for fast, structured encyclopedic lookup.
    * **Tier 3 — Optional Tavily API**: Automatically enabled if `TAVILY_API_KEY` is provided in `live_extension/.env` (zero API keys required by default).
    * **Article Extraction (`trafilatura==2.4.0`)**: Strips boilerplate navigation, ads, and scripts to extract clean prose.

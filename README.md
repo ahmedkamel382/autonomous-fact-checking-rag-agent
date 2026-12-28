@@ -18,8 +18,7 @@
 [Live Web Extension (v2.6)](#live-self-updating-corrective-rag-extension-v26) •
 [Demo Gallery](#visual-demo-gallery) •
 [Evaluation](#verified-evaluation--honest-reporting) •
-[Quick Start](#quick-start--running-locally) •
-[Contributors](#contributors)
+[Quick Start](#quick-start--running-locally)
 
 <br/>
 
@@ -43,8 +42,8 @@ Style-based classifiers memorize publisher tone, length, and formatting rather t
 
 | Static Baseline | In-Distribution (ISOT) | Mean OOD Macro-F1 (5 Suites) | ID → OOD Drop | Key Finding |
 |---|---:|---:|---:|---|
-| Majority-Class Floor | `0.3435` | `0.3794` | — | Trivial baseline floor |
-| **Length-Only Baseline** | `0.5882` | **`0.5004`** | — | **Outperformed fine-tuned BERT by `+0.1203`** |
+| Majority-Class Floor | `0.3535` | `0.3794` | — | Trivial baseline floor |
+| **Length-Only Baseline** | `0.6702` | **`0.5004`** | — | **Outperformed fine-tuned BERT by `+0.1203`** |
 | TF-IDF + Logistic Regression | `0.9849` | `0.4432` | `-0.5417` | Severe vocabulary/publisher overfitting |
 | BiLSTM | `0.9907` | `0.5013` | `-0.4894` | Collapses on short claims & translated news |
 | **BERT (`bert-base-cased`)** | **`0.9995`** | **`0.3801`** | **`-0.6193`** | Flagged 94–100% of CDC/WebMD/Healthline as Fake (`CoAID = 0.2115`); fooled by formal propaganda (`Polyglot = 0.3607`) |
@@ -101,7 +100,7 @@ flowchart TD
 
 Built as a clean side-by-side overlay in [`live_extension/`](live_extension/) ([full technical deep-dive](docs/live_web_extension.md)), `v2.6` lets the system learn new facts permanently on disk **without retraining model weights** or touching frozen `v2.5.0` files:
 
-* **Parallel 3-Tier Web Search & Extraction (`web_ingestor.py`):** Queries **DuckDuckGo** (`ddgs==9.16.1`, `region="us-en"`) and the **Wikipedia MediaWiki API** in parallel (plus optional Tier 3 **Tavily** when `TAVILY_API_KEY` is set in `.env`), extracting clean article prose via `trafilatura==2.4.0`.
+* **Parallel 3-Tier Web Search & Extraction (`web_ingestor.py`):** Queries **DuckDuckGo** (`ddgs==9.16.1`, using `region="us-en"` rather than `"wt-wt"` because `ddgs` converts the second half of `"wt-wt"` into a language subdomain and queries nonexistent `wt.wikipedia.org`) and the **Wikipedia MediaWiki API** in parallel (plus optional Tier 3 **Tavily** when `TAVILY_API_KEY` is set in `.env`), extracting clean article prose via `trafilatura==2.4.0`.
 * **6 Anti-Poisoning Gates (`live_guards.py`, `trusted_domains.json`):**
   1. **Hard Fact-Check Blocklist (always active):** Blocks Snopes, PolitiFact, FactCheck.org, FullFact, AltNews, LeadStories, etc. — even if "Trusted domains only" is unchecked.
   2. **Curated Publisher Allowlist:** Reuters, AP, BBC, Wikipedia, NPR, WHO, CDC, PubMed, UEFA, FIFA, `nobelprize.org`, `.gov`, `.edu`, etc. (with explicit UI warning if toggled off).
@@ -257,16 +256,6 @@ Open [`phase2_rag_agent/offline_demo/OFFLINE_EVIDENCE_DEMO.html`](phase2_rag_age
 * **Neighboring Recurring Events:** Distinguishing back-to-back sports seasons (e.g., `2024–25` vs. `2025–26` Premier League titles) benefits from explicit year/season extraction inside `SubjectCheck`.
 * **Expanding Frozen OOD Coverage:** Growing `kb_v1` beyond `3,477` documents and scaling human-audited OOD benchmarks will narrow the offline coverage gap.
 * **Confidence Calibration:** Post-hoc calibration (temperature scaling / isotonic regression) on predicted confidence scores alongside multi-source weighting.
-
----
-
-## Contributors
-
-| Contributor | GitHub | Key Contributions |
-|---|---|---|
-| **Ahmed Khalid Mohamed** | [@ahmedkamel382](https://github.com/ahmedkamel382) | Phase 1 & Phase 2 RAG pipeline architecture, Colab execution & artifact infrastructure, blind annotation (Annotator A), security & submission audits |
-| **Adel Alaa** | [@PikaAlaa](https://github.com/PikaAlaa) | End-to-end verification, `v2.5.0` local GPU demo packaging, `v2.6` Live Self-Updating Corrective RAG web-search extension, adjudication & documentation |
-| **Omar Abdel Nasser** | [@amorycr](https://github.com/amorycr) | Blind annotation (Annotator B), evaluation validation, testing & quality assurance |
 
 ---
 

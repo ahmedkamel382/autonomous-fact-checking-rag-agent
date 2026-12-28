@@ -10,10 +10,10 @@ Five static classifiers were trained on the **ISOT** news corpus and frozen befo
 
 | Model | In-Distribution (ISOT) | CoAID (Medical) | FakeNewsNet (Headlines) | Polyglot EN (Translated) | LIAR (Political) | TuringBench (LLM Style) | **Mean OOD Macro-F1** | **ID → OOD Drop** |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Majority-Class Floor | 0.3435 | — | — | — | — | — | 0.3794 | — |
-| **Length-Only Baseline** | 0.5882 | — | — | — | — | — | **0.5004** | — |
-| TF-IDF + Logistic Regression | 0.9849 | — | — | — | — | — | 0.4432 | `-0.5417` |
-| BiLSTM | 0.9907 | — | — | — | — | — | 0.5013 | `-0.4894` |
+| Majority-Class Floor | 0.3535 | 0.4560 | 0.4316 | 0.3192 | 0.3617 | 0.3283 | 0.3794 | — |
+| **Length-Only Baseline** | 0.6702 | 0.5914 | 0.4546 | 0.4738 | 0.4941 | 0.4882 | **0.5004** | — |
+| TF-IDF + Logistic Regression | 0.9849 | 0.2542 | 0.2966 | 0.5668 | 0.5081 | 0.5904 | 0.4432 | `-0.5417` |
+| BiLSTM | 0.9907 | 0.3707 | 0.4618 | 0.5789 | 0.5188 | 0.5763 | 0.5013 | `-0.4894` |
 | **BERT (`bert-base-cased`)** | **0.9995** | **0.2115** | **0.3311** | **0.3607** | **0.4836** | **0.5138** | **0.3801** | **`-0.6193`** |
 
 ### Key Failure Modes That Drove Phase 2 Architecture
@@ -53,16 +53,18 @@ Evaluated on **150 Gold FEVER claims** (`50` Real, `50` Fake, `50` Not Enough In
   <img src="assets/ablation-matrix-fever.png" alt="8-system Gold FEVER ablation matrix with 95% bootstrap confidence intervals" width="840"/>
 </p>
 
-| System | Macro-F1 | Fake F1 | Delta vs. `A0` | What the Ablation Proves |
-|---|---:|---:|---:|---|
-| `Baseline_ZeroShot_Qwen25_7B` (No RAG) | `0.4463` | `0.594` | `-0.3632` | Grounded RAG adds `+0.3632` Macro-F1 (paired McNemar `p < 1e-6`) |
-| `Baseline_Oracle_Qwen25_7B` (Gold Doc) | `0.8197` | `0.862` | `+0.0102` | Full agent reaches `98.8%` of oracle ceiling |
-| **`A0_Full_Agent` (Full System)** | **`0.8095`** | **`0.822`** | `0.0000` | Best end-to-end autonomous configuration |
-| `A1_Dense_Only` (No BM25/RRF) | `0.7580` | `0.767` | `-0.0515` | Hybrid BM25 + RRF fusion contributes `+0.0515` Macro-F1 |
-| `A2_No_Reranker` (No Cross-Encoder) | `0.7567` | `0.786` | `-0.0528` | Cross-encoder reranker + floor contributes `+0.0528` Macro-F1 |
-| `A3_No_Grader` (Always Answer) | `0.7405` | `0.732` | `-0.0690` | Explicit evidence grading contributes `+0.0690` Macro-F1 (largest single drop) |
-| `A4_No_Rewrite` (Single Shot) | `0.7900` | `0.786` | `-0.0195` | Iterative query-rewrite loop recovers `+0.0195` Macro-F1 |
-| `A5_No_Memory` (No Thread Context) | `0.7707` | `0.793` | `-0.0388` | Thread history & failed-query tracking contributes `+0.0388` Macro-F1 |
+| System | Macro-F1 | Fake F1 | Delta vs. `A0` | McNemar `p` vs. `A0` | What the Ablation Proves |
+|---|---:|---:|---:|---:|---|
+| `Baseline_ZeroShot_Qwen25_7B` (No RAG) | `0.4463` | `0.594` | `-0.3632` | `< 1e-6` | Grounded RAG adds `+0.3632` Macro-F1 (highly significant) |
+| `Baseline_Oracle_Qwen25_7B` (Gold Doc) | `0.8197` | `0.862` | `+0.0102` | `0.7103` | Full agent reaches `98.8%` of oracle ceiling (statistically indistinguishable) |
+| **`A0_Full_Agent` (Full System)** | **`0.8095`** | **`0.822`** | `0.0000` | — | Best end-to-end autonomous configuration |
+| `A1_Dense_Only` (No BM25/RRF) | `0.7580` | `0.767` | `-0.0515` | `0.0574` | Hybrid BM25 + RRF fusion contributes `+0.0515` Macro-F1 |
+| `A2_No_Reranker` (No Cross-Encoder) | `0.7567` | `0.787` | `-0.0528` | `0.0768` | Cross-encoder reranker + floor contributes `+0.0528` Macro-F1 |
+| `A3_No_Grader` (Always Answer) | `0.7405` | `0.732` | `-0.0690` | `0.0776` | Removes grader + rewrite loop jointly (`-0.0690` largest drop) |
+| `A4_No_Rewrite` (Single Shot) | `0.7900` | `0.786` | `-0.0195` | `0.5811` | Iterative query-rewrite loop recovers `+0.0195` Macro-F1 |
+| `A5_No_Memory` (No Thread Context) | `0.7707` | `0.782` | `-0.0388` | `0.1094` | Removes thread memory / uses fresh thread IDs (`-0.0388` Macro-F1) |
+
+> **Statistical Note:** While every ablated variant (`A1`–`A5`) scored lower than `A0_Full_Agent` in Macro-F1, individual paired McNemar differences on `N = 150` claims do not reach significance at $\alpha = 0.05$ (`p = 0.0574–0.5811`), whereas `A0` vs. `ZeroShot` is strongly significant (`p < 1e-6`). Note also that `A3_No_Grader` disables both the grader and the rewrite loop jointly (since the loop routes on grader output), and `A5_No_Memory` isolates runs across distinct thread IDs.
 
 ---
 
@@ -88,4 +90,4 @@ Out of 150 Gold FEVER claims, `A0_Full_Agent` achieved **121/150 (80.7%) exact a
 2. **Blinded 25-Claim Human Audit Pilot (2 Annotators + Adjudicator):**
    * Raw inter-annotator agreement: **`24 / 25` (`96.0%`)**
    * **Gwet's AC1:** **`0.9592`** (chance-corrected agreement robust to skewed marginals)
-   * **Cohen's $\kappa$:** `0.0000` — a textbook instance of the **kappa prevalence paradox**, where `49 / 50` annotations were `nei` (`p_e = 0.9608`), driving $\kappa = (p_o - p_e)/(1 - p_e)$ to zero despite `96%` agreement. The sole disagreement was adjudicated as `Not Enough Info`, independently confirming that the OOD corpus coverage gap was real rather than an agent defect.
+   * **Cohen's $\kappa$:** `0.0000` — a textbook instance of the **kappa prevalence paradox**, where `49 / 50` annotations were `nei` (`p_e = (24/25)*(25/25) + (1/25)*(0/25) = 0.9600`), driving $\kappa = (p_o - p_e)/(1 - p_e)$ to zero despite `96%` agreement. The sole disagreement was adjudicated as `Not Enough Info`, independently confirming that the OOD corpus coverage gap was real rather than an agent defect.
