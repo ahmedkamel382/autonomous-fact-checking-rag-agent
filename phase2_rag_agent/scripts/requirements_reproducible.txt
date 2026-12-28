@@ -1,0 +1,32 @@
+# v6 package pins (updated 2026-12-19). Source files, verified against the v6 manifest:
+#   FactChecking_RAG_Phase2_Outputs/requirements.txt  sha256 12f283ec4993a20e... (= manifest artifact_sha256)
+#   phase2_reproducibility_manifest.json "pinned_packages" (created_utc 2026-12-07T05:35:58Z)
+# Use: colab_optionB_env.py installs exactly these on Colab BEFORE Cell 1 (Option B, environment step only).
+# NOT pinned by v6 (cannot be reproduced exactly): Python (v6 3.13.16, Colab now 3.13.18), transformers,
+# tokenizers, huggingface-hub, pydantic-core, langchain-ollama, pyarrow, datasets, tqdm, HF model commits,
+# Ollama server version. Record them; do not guess.
+# --- export requirements.txt (v6) ---
+fastapi==0.141.1
+uvicorn==0.54.0
+requests==2.32.4
+httpx==0.28.1
+langgraph==1.2.24
+langgraph-checkpoint-sqlite==3.1.3
+langchain-core==1.8.4
+ollama==0.6.5
+chromadb==1.5.9
+sentence-transformers==5.7.0
+rank-bm25==0.2.2
+pydantic==2.14.4
+tiktoken==0.14.0
+numpy==2.4.6
+pandas==2.2.3
+# torch: install from https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+# --- extra pins in the manifest's pinned_packages (not in requirements.txt) ---
+datasketch==2.0.0
+scipy==1.16.3
+statsmodels==0.15.0
+scikit-learn==1.6.1
+matplotlib==3.10.0
+# streamlit: unpinned in v6 (only for the demo UI; Windows demo has 1.68.0)

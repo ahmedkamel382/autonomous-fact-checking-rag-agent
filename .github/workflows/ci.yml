@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unit-tests-and-syntax:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile-check Python modules
+        run: |
+          python -B -m compileall -q live_extension phase2_rag_agent/export phase2_rag_agent/scripts phase2_rag_agent/evaluation_tools tests
+
+      - name: Run v2.6 Live Extension unit tests (60/60 zero-dependency suite)
+        working-directory: live_extension
+        run: python -B test_live_extension.py --unit-only

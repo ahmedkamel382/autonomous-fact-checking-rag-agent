@@ -1,0 +1,18 @@
+{
+  "scope": "LOCAL DEMONSTRATION ONLY",
+  "what": "smoke_demo.safe_examples() result, computed on the source PC against claims_v1_blind.jsonl (not shipped in the kit)",
+  "date": "2026-12-21",
+  "claims": [
+    "The Eiffel Tower was completed in 1889.",
+    "The Eiffel Tower was completed in 1887.",
+    "The Lunarthistle Observatory in North Pelora opened on 14 May 2017."
+  ],
+  "checked_words": [
+    "eiffel tower",
+    "lunarthistle",
+    "north pelora"
+  ],
+  "blind_texts": 500,
+  "blind_file_sha256": "1eda09e62b4a7b1a038aeb7a86ec5c2b23c4bbf50d1d576c5009fb01e198c9c2",
+  "overlap": []
+}

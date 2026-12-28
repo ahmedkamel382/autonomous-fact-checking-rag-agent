@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Checking a date | Offline retrieval demonstration</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#102f42;font:18px/1.48 Arial,sans-serif}main{max-width:1140px;padding:32px 44px;margin:auto}header{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#00746e;font-size:14px;letter-spacing:.12em;font-weight:700;border-bottom:1px solid #a9c0c4;padding-bottom:14px}
+h1{font-size:clamp(34px,4.8vw,61px);line-height:1.08;letter-spacing:-.04em;margin:32px 0 14px}p{margin:12px 0 18px}.muted,footer{color:#48616c;font-size:16px}
+input{width:1px;height:1px;opacity:0;position:absolute}label{display:inline-block;border:2px solid #00746e;color:#006862;cursor:pointer;padding:9px 30px;font-weight:bold;font-size:20px;margin:6px 8px 6px 0}
+input:checked+label{background:#00746e;color:white}input:focus-visible+label,summary:focus-visible{outline:4px solid #ca7128;outline-offset:3px}section{display:none}#a:checked~.a,#b:checked~.b{display:block}
+h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.02em;margin:24px 0 4px}h3{font-size:17px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}article{background:white;border-top:3px solid #00746e;margin:20px 0;padding:26px 32px}
+blockquote{margin:6px 0 14px;color:#12372f;font:24px/1.46 Georgia,serif}mark{background:#baf4d9;color:#0c3d33;padding:1px 3px}code{font-size:14px;overflow-wrap:anywhere}details{border-top:1px solid #bdcbce;padding:14px 0}summary{cursor:pointer;font-size:18px;font-weight:bold}summary span{float:right;font-weight:400;color:#46646c;font-variant-numeric:tabular-nums}footer{border-top:1px solid #8da7ab;padding:17px 0;margin-top:20px}small{display:block;margin-top:7px}
+@media(max-width:680px){main{padding:22px 18px}article{padding:20px 16px}blockquote{font-size:21px}summary span{display:block;float:none}label{padding:8px 20px}}
+</style></head><body><main>
+<header><span>FACT-CHECKING RAG AGENT</span><span>OFFLINE RETRIEVAL DEMO</span></header>
+<h1>Which year does the passage support?</h1>
+<p>Choose a year to compare two saved local searches. These examples use the exported retriever directly. They contain no generated verdict and do not count toward evaluation.</p>
+<input type="radio" name="year" id="a" checked><label for="a">1889</label>
+<input type="radio" name="year" id="b"><label for="b">1887</label>
+<section class="a"><h2>The Eiffel Tower was completed in 1889.</h2>
+<p class="muted">100 search hits before fusion, 30 fused candidates and 6 context passages</p>
+<article><h3>First passage from the stored Wikipedia article</h3><blockquote>The Eiffel Tower (  EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from <mark>1887 to 1889</mark>.</blockquote>
+<code>doc_wiki_72cc396134fc__c000</code><small class="muted">Source credit: Wikipedia contributors, Eiffel Tower. Excerpt from the frozen collection. CC BY-SA.</small></article>
+<h3>Passages in context order</h3><p class="muted">Expand a row to read its opening excerpt. The reranker scores measure relevance and are not probabilities. The context manager can change the order.</p><details><summary>01 &nbsp; Eiffel Tower<span>Reranker score 8.52</span></summary>
+<p>The Eiffel Tower (  EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.
+
+Locally nicknamed &quot;La dame de fer&quot; (French for &quot;Iron Lady&quot;) for its use of wrought iron, it was constructed as the centrepiece of the 1889 World&#x27;s Fair, and to …</p><code>doc_wiki_72cc396134fc__c000</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Eiffel_Tower</small></details><details><summary>02 &nbsp; Eiffel Tower<span>Reranker score 1.94</span></summary>
+<p>scaffold. This renewed concerns about the structural integrity of the tower, and sensational headlines such as &quot;Eiffel Suicide!&quot; and &quot;Gustave Eiffel Has Gone Mad: He Has Been Confined in an Asylum&quot; appeared in the tabloid press. Multiple famous artists of that time, Charles Garnier and Alexandre Dumas, thought poorly of the newly made tower. Charles Garnier thought it was a &quot;truly tragic…</p><code>doc_wiki_72cc396134fc__c010</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Eiffel_Tower</small></details><details><summary>03 &nbsp; Eiffel Tower<span>Reranker score 4.86</span></summary>
+<p>than necessary, being supported by sandboxes on the scaffold. Although construction involved 300 on-site employees, due to Eiffel&#x27;s safety precautions and the use of movable gangways, guardrails and screens, only one person died.
+
+
+=== Inauguration and the 1889 exposition ===
+
+The main structural work was completed at the end of March 1889 and, on 31 March, Eiffel celebrated by leading a…</p><code>doc_wiki_72cc396134fc__c011</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Eiffel_Tower</small></details><details><summary>04 &nbsp; Arc de Triomphe<span>Reranker score 0.34</span></summary>
+<p>The Arc de Triomphe de l&#x27;Étoile (, , ; ) is one of the most famous monuments in Paris, France, standing at the western end of the Champs-Élysées at the centre of Place Charles de Gaulle, formerly named Place de l&#x27;Étoile—the étoile or &quot;star&quot; of the juncture formed by its twelve radiating avenues. The location of the arc and the plaza is shared between three arrondissements, 16th (south an…</p><code>doc_wiki_59259cf03b10__c000</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Arc%20de%20Triomphe</small></details><details><summary>05 &nbsp; Bertrand Russell<span>Reranker score -0.88</span></summary>
+<p>in &quot;nature and books and (later) mathematics saved me from complete despondency;&quot; only his wish to know more mathematics kept him from suicide. He was educated at home by a series of tutors. When Russell was eleven years old, his brother Frank introduced him to the work of Euclid, which he described in his autobiography as &quot;one of the great events of my life, as dazzling as first love&quot;.
+…</p><code>doc_wiki_aac35da9c1d0__c004</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Bertrand%20Russell</small></details><details><summary>06 &nbsp; Bertrand Russell<span>Reranker score 0.14</span></summary>
+<p>Edward FitzGerald, and with FitzGerald&#x27;s family he visited the Paris Exhibition of 1889 and climbed the Eiffel Tower soon after it was completed.
+
+University and first marriage
+
+Russell won a scholarship to read for the Mathematical Tripos at Trinity College, Cambridge, and began his studies there in 1890, taking as coach Robert Rumsey Webb. He became acquainted with the younger George E…</p><code>doc_wiki_aac35da9c1d0__c005</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Bertrand%20Russell</small></details></section><section class="b"><h2>The Eiffel Tower was completed in 1887.</h2>
+<p class="muted">100 search hits before fusion, 30 fused candidates and 6 context passages</p>
+<article><h3>First passage from the stored Wikipedia article</h3><blockquote>The Eiffel Tower (  EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from <mark>1887 to 1889</mark>.</blockquote>
+<code>doc_wiki_72cc396134fc__c000</code><small class="muted">Source credit: Wikipedia contributors, Eiffel Tower. Excerpt from the frozen collection. CC BY-SA.</small></article>
+<h3>Passages in context order</h3><p class="muted">Expand a row to read its opening excerpt. The reranker scores measure relevance and are not probabilities. The context manager can change the order.</p><details><summary>01 &nbsp; Eiffel Tower<span>Reranker score 8.71</span></summary>
+<p>The Eiffel Tower (  EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.
+
+Locally nicknamed &quot;La dame de fer&quot; (French for &quot;Iron Lady&quot;) for its use of wrought iron, it was constructed as the centrepiece of the 1889 World&#x27;s Fair, and to …</p><code>doc_wiki_72cc396134fc__c000</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Eiffel_Tower</small></details><details><summary>02 &nbsp; Eiffel Tower<span>Reranker score 2.60</span></summary>
+<p>assant supposedly ate lunch in the tower&#x27;s restaurant every day because it was the one place in Paris where the tower was not visible.
+By 1918, it had become a symbol of Paris and of France after Guillaume Apollinaire wrote a nationalist poem in the shape of the tower (a calligram) to express his feelings about the war against Germany. Today, it is widely considered to be a remarkable pi…</p><code>doc_wiki_72cc396134fc__c008</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Eiffel_Tower</small></details><details><summary>03 &nbsp; Eiffel Tower<span>Reranker score 4.84</span></summary>
+<p>than necessary, being supported by sandboxes on the scaffold. Although construction involved 300 on-site employees, due to Eiffel&#x27;s safety precautions and the use of movable gangways, guardrails and screens, only one person died.
+
+
+=== Inauguration and the 1889 exposition ===
+
+The main structural work was completed at the end of March 1889 and, on 31 March, Eiffel celebrated by leading a…</p><code>doc_wiki_72cc396134fc__c011</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Eiffel_Tower</small></details><details><summary>04 &nbsp; Bertrand Russell<span>Reranker score -0.99</span></summary>
+<p>in &quot;nature and books and (later) mathematics saved me from complete despondency;&quot; only his wish to know more mathematics kept him from suicide. He was educated at home by a series of tutors. When Russell was eleven years old, his brother Frank introduced him to the work of Euclid, which he described in his autobiography as &quot;one of the great events of my life, as dazzling as first love&quot;.
+…</p><code>doc_wiki_aac35da9c1d0__c004</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Bertrand%20Russell</small></details><details><summary>05 &nbsp; Bertrand Russell<span>Reranker score 0.01</span></summary>
+<p>Edward FitzGerald, and with FitzGerald&#x27;s family he visited the Paris Exhibition of 1889 and climbed the Eiffel Tower soon after it was completed.
+
+University and first marriage
+
+Russell won a scholarship to read for the Mathematical Tripos at Trinity College, Cambridge, and began his studies there in 1890, taking as coach Robert Rumsey Webb. He became acquainted with the younger George E…</p><code>doc_wiki_aac35da9c1d0__c005</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Bertrand%20Russell</small></details><details><summary>06 &nbsp; Arc de Triomphe<span>Reranker score -0.04</span></summary>
+<p>The Arc de Triomphe de l&#x27;Étoile (, , ; ) is one of the most famous monuments in Paris, France, standing at the western end of the Champs-Élysées at the centre of Place Charles de Gaulle, formerly named Place de l&#x27;Étoile—the étoile or &quot;star&quot; of the juncture formed by its twelve radiating avenues. The location of the arc and the plaza is shared between three arrondissements, 16th (south an…</p><code>doc_wiki_59259cf03b10__c000</code><small>Wikipedia contributors. https://en.wikipedia.org/wiki/Arc%20de%20Triomphe</small></details></section><footer>Local demonstration recorded 2026-12-18. The local BM25 digest starts with 66925f6bab333dab and differs from the original run.
+<small>Text excerpts from Wikipedia contributors, CC BY-SA, https://creativecommons.org/licenses/by-sa/4.0/. Excerpts are shortened and the date range is highlighted. This page makes no network requests.</small></footer></main></body></html>

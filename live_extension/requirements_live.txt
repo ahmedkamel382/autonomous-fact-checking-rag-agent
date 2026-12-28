@@ -1,0 +1,7 @@
+# v2.6-demo add-ons. Installed ONLY into live_extension\.venv_live by live_setup.py.
+# Everything else (torch, chromadb, langgraph, sentence-transformers, ollama, fastapi, streamlit)
+# is reused read-only from the kit's .venv through a .pth file; the kit .venv is never modified.
+# live_setup.py runs a pip dry run first and refuses to install if any kit package would change.
+ddgs==9.16.1
+trafilatura==2.4.0
+# python-dotenv is already in the kit .venv (1.2.4). Optional tier 3: pip install tavily-python

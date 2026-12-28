@@ -1,0 +1,27 @@
+{
+  "pipeline_version": "2.5.0",
+  "files": {
+    "kb_v1/documents.jsonl": "d7fd5071af9630db11d04614e4c5a3d052ec2b9348addb34d97b96194c76be72",
+    "kb_v1/kb_v1_manifest.json": "6d67cad94d74545ccadd4861477a0b331fa5d7d66bf3551c2a6004eddd531a4a",
+    "export/runtime_loader.py": "a84f9dc467f30914f4a54972c564d0dd0d6e3a8f3196bad7f4c93c931c98b043",
+    "export/api.py": "9fb171016591376ae562314b02f3934be482bbfd349b8330d270fd4b05afc68c",
+    "export/app.py": "5e4aae717e7b2fd996350ca70f35e9fb62ab2dfd17670b2d7106c2e3727d341d",
+    "phase2_reproducibility_manifest.json": "2be4a96f222432faa630867c5ab0d490e17ed83dc7f9c3dba7e78a9b56bfd1f0",
+    "bm25_index/kb_v1_c1_baai_bge_small_en_v1_5_bm25.pkl": "66925f6bab333dabe719f6c0f4bb587f55f7ae9c5249815ca09cf65a7a08284e",
+    "01_phase1_v4_clean.ipynb": "31dbe27c1dc5be760c1b04402be7367c48bddf230c64d6db8e9dbab3806fea37",
+    "02_phase2_rag_agent_v6.ipynb": "1d3b6bfd314d986b2e858e9b76589345214474bce3402385871a619ef7b9d3a7",
+    "OFFLINE_EVIDENCE_DEMO.html": "12c03b7bd5e5317488e19f281a7bab7fdd3fdd2a78494bea3bcb103dd4373833",
+    "chroma_db/chroma.sqlite3 (content)": "8f5d9d214a74e6269e014eac0ff198b1d854bd3eef38820efba30fd555ec00bf",
+    "chroma_db/d9506abb-1871-449b-b162-9adce530cac0/data_level0.bin": "0c1d44999c7e595cb7b9daba5fdb8b5450462331724a2a096529328819465b1d",
+    "chroma_db/d9506abb-1871-449b-b162-9adce530cac0/header.bin": "f5cface6c2c737db35ad9773a7f1f475bdfc5dd527eda2b8ac59cc6baffdd71f",
+    "chroma_db/d9506abb-1871-449b-b162-9adce530cac0/index_metadata.pickle": "dab4b13461e83c0a72b0c7feeee719a33837c2c2198f2d4f587546de10e42b6f",
+    "chroma_db/d9506abb-1871-449b-b162-9adce530cac0/length.bin": "2f9e914ebe7fc88b149ad73e0b470c5ad682387cf1e078f561dff38f88d1400f",
+    "chroma_db/d9506abb-1871-449b-b162-9adce530cac0/link_lists.bin": "cec3d5f14ee82e754953c4ace59f1f5350cef70732693a33e252959959ba8a51",
+    "submission_20261221_final/FINAL_PRESENTATION.pdf": "3a109fc71d48d04eac41ff8b1b8cd4e11ce882b13c9e681f9fd49d0bb9cbc5f0",
+    "submission_20261221_final/FINAL_PRESENTATION.pptx": "ed9f94d2aa102ad029822a60124f0a9a03b37c2063e5f816f09e2b13d661910d",
+    "submission_20261221_final/FINAL_REPORT.docx": "37fa64459598e6783b4bcdabc10bf692010063fcd711abe32b4e57952100e6a2",
+    "submission_20261221_final/FINAL_REPORT.md": "59924516c10c5ec4ea9e915383ecbc9a9a92edb466eb167a24631341703189b9",
+    "submission_20261221_final/FINAL_REPORT.pdf": "6b68c4762907196ad8c1b870970e633698e30c32ee75f30a52843fb1b3d29581",
+    "submission_20261221_final/PRESENTATION_SCRIPT.md": "5db3fd8454b35fd4a8b41dec9a9771f43d8b5f7bb5eecde9fec401a7c1edac50"
+  }
+}

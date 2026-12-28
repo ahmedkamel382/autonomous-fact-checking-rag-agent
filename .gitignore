@@ -1,0 +1,47 @@
+# Python environments & caches
+.venv/
+.venv_live/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets & local configuration
+.env
+.env.local
+*.key
+*.pem
+access_token
+
+# Heavy local vector/sparse indices, corpora, and model weights
+chroma_db/
+bm25_index/
+kb_v1/documents.jsonl
+demo_bundle/
+ollama_models/
+ollama_home/
+tools/
+.cache/
+data/
+.data/
+
+# Runtime state, persistent live cache DBs & logs
+state_db/
+live_cache_db/
+checkpoints.sqlite*
+memory_store.sqlite*
+eval_runs/
+logs/
+*.log
+
+# OS & IDE artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

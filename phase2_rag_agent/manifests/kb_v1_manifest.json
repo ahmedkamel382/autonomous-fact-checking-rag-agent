@@ -1,0 +1,15 @@
+{
+  "collection_name": "kb_v1_c1_baai_bge_small_en_v1_5",
+  "chunker": "C1",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_count": 25020,
+  "max_chunk_tokens": 323,
+  "build_time_sec": 159.79,
+  "bm25_path": "kb_v1_c1_baai_bge_small_en_v1_5_bm25.pkl",
+  "index_sha256": "66925f6bab333dabe719f6c0f4bb587f55f7ae9c5249815ca09cf65a7a08284e",
+  "chunking_strategy": "C1",
+  "document_count": 3477,
+  "documents_jsonl_sha256": "d7fd5071af9630db11d04614e4c5a3d052ec2b9348addb34d97b96194c76be72",
+  "pipeline_version": "2.5.0",
+  "scope": "LOCAL DEMONSTRATION ONLY"
+}
